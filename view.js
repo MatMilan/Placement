@@ -321,7 +321,10 @@
     }
     function printSvg(){
       const P = M.page();
-      return '<svg xmlns="http://www.w3.org/2000/svg" width="'+P.w+'mm" height="'+P.h+'mm" viewBox="0 0 '+P.w+' '+P.h+'">' + sheetSvg(true) + '</svg>';
+      const w = +(P.w - 0.4).toFixed(1), h = +(P.h - 0.4).toFixed(1);
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+P.w+' '+P.h+
+        '" width="'+w+'mm" height="'+h+'mm" style="width:'+w+'mm;height:'+h+'mm;display:block">' +
+        sheetSvg(true) + '</svg>';
     }
     
     window.View = {
