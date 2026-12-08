@@ -10,6 +10,7 @@ const ROW_H = 54;
 const IS_FILE = location.protocol === 'file:';
 
 let vlist = [], drag = null, pan = null, lastDragEnd = 0, drawerPid = null, rafId = null;
+let hallSig = '', layoutSig = '';
 let assetSource = '—', lastDemoNames = null;
 
 /* ---------- тосты ---------- */
@@ -53,6 +54,8 @@ function renderAll(){
   if(rafId) cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(()=>{
     rafId = null;
+    ensurePrintPageStyle();
+    fillHallSelects();  
     M.computeWarnings();
     V.render(); renderPeople(); renderBulk(); renderSeatCard(); renderWarnings(); renderStats(); renderHistoryButtons();
   });
@@ -304,7 +307,23 @@ function exportPdf(){
     toast('ok','PDF сохранён · A4 ' + (landscape ? 'альбомный' : 'книжный') + ', '+M.state.style.dpi+' dpi');
   }catch(e){ toast('err','Не удалось создать PDF: '+e.message); }
 }
-function doPrint(){ $('printRoot').innerHTML = V.printSvg(); setTimeout(()=>window.print(), 60); }
+/* Ориентация печати следует за форматом текущей расстановки:
+ книжные залы — A4 portrait, Большой зал — A4 landscape. */
+function ensurePrintPageStyle(){
+  let el = document.getElementById('printPageStyle');
+  if(!el){
+    el = document.createElement('style');
+    el.id = 'printPageStyle';
+    document.head.appendChild(el);
+  }
+  const landscape = M.page().orientation === 'landscape';
+  el.textContent = '@page{size:A4 ' + (landscape ? 'landscape' : 'portrait') + ';margin:0}';
+}
+function doPrint(){
+  ensurePrintPageStyle();
+  $('printRoot').innerHTML = V.printSvg();
+  setTimeout(()=>window.print(), 60);
+}
 function exportPng(){
   try{
     const cv = V.renderCanvas(M.state.style.dpi);
@@ -513,12 +532,24 @@ function renderViews(){
 }
 
 /* ---------- элементы управления ---------- */
-function fillHallSelects(){
-  $('hallSel').innerHTML = M.halls.map(h=>'<option value="'+h.id+'">'+esc(h.name)+'</option>').join('');
-  $('hallSel').value = M.state.hallId;
-  $('layoutSel').innerHTML = M.hall().layouts.map(l=>'<option value="'+l.id+'">'+esc(l.name)+' · '+l.seats.length+' мест</option>').join('');
-  $('layoutSel').value = M.layout().id;
-}
+/* Селекторы всегда отражают фактическое состояние: какой зал и расстановка
+   открыты, то и выбрано в списках. Перестраиваются только при изменении набора. */
+   function fillHallSelects(){
+    const hs = M.halls.map(h=>h.id).join(',');
+    if(hallSig !== hs){
+      hallSig = hs;
+      $('hallSel').innerHTML = M.halls.map(h=>'<option value="'+h.id+'">'+esc(h.name)+'</option>').join('');
+    }
+    if($('hallSel').value !== M.state.hallId) $('hallSel').value = M.state.hallId;
+  
+    const h = M.hall();
+    const ls = h.id + ':' + h.layouts.map(l=>l.id).join(',');
+    if(layoutSig !== ls){
+      layoutSig = ls;
+      $('layoutSel').innerHTML = h.layouts.map(l=>'<option value="'+l.id+'">'+esc(l.name)+' · '+l.seats.length+' мест</option>').join('');
+    }
+    if($('layoutSel').value !== M.state.layoutId) $('layoutSel').value = M.state.layoutId;
+  }
 function syncControls(){
   fillHallSelects();
   $('titleInput').value = M.state.meta.title||'';
@@ -850,7 +881,7 @@ function bind(){
     if(e.key==='0') V.fit();
   });
 
-  window.addEventListener('beforeprint', ()=>{ $('printRoot').innerHTML = V.printSvg(); });
+  window.addEventListener('beforeprint', ()=>{ ensurePrintPageStyle(); $('printRoot').innerHTML = V.printSvg(); });
   let rt = null;
   new ResizeObserver(()=>{ clearTimeout(rt); rt = setTimeout(()=>{ V.onResize(); drawRows(); }, 60); }).observe(V.wrap);
 }
