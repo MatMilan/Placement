@@ -560,11 +560,11 @@ table.preview td.idx{font-family:var(--mono); font-size:10.5px; color:var(--txt-
 
 #printRoot{display:none}
 @media print{
-  @page{margin:0}
-  html,body{height:auto; overflow:visible; background:#fff}
+  @page{size:A4 portrait; margin:0}
+  html,body{height:auto; overflow:visible; background:#fff; margin:0; padding:0}
   body > *{display:none!important}
-  #printRoot{display:block!important; position:static}
-  #printRoot svg{display:block; width:210mm; height:297mm}
+  #printRoot{display:block!important; position:static; margin:0; padding:0; line-height:0; font-size:0}
+  #printRoot svg{display:block; width:auto!important; height:auto!important}
   .sheet-shadow{filter:none}
 }
 @media (max-width:1280px){
