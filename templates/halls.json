@@ -129,7 +129,7 @@
       "page": { "w": 297, "h": 210, "orientation": "landscape" },
       "room": { "x": 8, "y": 12, "w": 281, "h": 192 },
       "doors": [ 
-        { "side": "bottom", "a": 220, "b": 240 }
+        { "side": "bottom", "a": 230, "b": 250 }
        ],
       "windows": [
        { "side": "top", "a": 57.5, "b": 82.5 },
@@ -146,17 +146,17 @@
        { "id": "trib", "type": "object", "shape": "round", "r": 2.5, "x": 200, "y": 68, "w": 16, "h": 16, "label": "" },
        { "id": "trib1", "type": "object", "shape": "rect", "r": 0, "x": 203, "y": 71, "w": 13, "h": 10, "label": "" },
        { "id": "tab-oper", "type": "object", "shape": "rect", "r": 1, "x": 160, "y": 186, "w": 40, "h": 16, "label": "служебное место" },
-       { "id": "server", "type": "object", "shape": "rect", "r": 1, "x": 200, "y": 172, "w": 16, "h": 30, "label": "" }
+       { "id": "server", "type": "object", "shape": "rect", "r": 1, "x": 200, "y": 178, "w": 24, "h": 24, "label": "" }
       ],
       "seatRows": [
         {"block":"presidium","font":"main","chair":{"w":7,"h":11},"zone":{"kind":"below","gap":1},
         "cols":[269.4],"rows":{"y0":62,"step":25,"count":4},"idFrom":1},
         {"block":"secretariat","font":"side","chair":{"w":11,"h":7},"zone":{"kind":"below","gap":1},
         "cols":[156.5,186.5,216.5,246.5],"rows":{"y0":16,"step":0,"count":1},"idFrom":5},       
-        {"block":"top-audience","font":"side","chair":{"w":6,"h":7},"zone":{"kind":"below","gap":1},
-        "cols":[24,54,84,114],"rows":{"y0":15,"step":15,"count":6},"idFrom":9},
-        {"block":"bottom-audience","font":"side","chair":{"w":6,"h":7},"zone":{"kind":"below","gap":1},
-        "cols":[24,54,84,114],"rows":{"y0":113,"step":15,"count":6},"idFrom":33}
+        {"block":"top-audience","font":"side","chair":{"w":6,"h":6},"zone":{"kind":"below","gap":1},
+        "cols":[24,54,84,114],"rows":{"y0":14,"step":13,"count":7},"idFrom":9},
+        {"block":"bottom-audience","font":"side","chair":{"w":6,"h":6},"zone":{"kind":"below","gap":1},
+        "cols":[24,54,84,114],"rows":{"y0":113,"step":13,"count":7},"idFrom":37}
         
       ]
      },
@@ -164,7 +164,7 @@
       "id": "big_base2","name": "Президиум и весь зал", "hidden": true,
       "page": { "w": 297, "h": 210, "orientation": "landscape" },
       "room": { "x": 8, "y": 12, "w": 281, "h": 192 },
-      "doors": [ { "side": "bottom", "a": 220, "b": 240 }],
+      "doors": [ { "side": "bottom", "a": 230, "b": 250 }],
       "windows": [
        { "side": "top", "a": 57.5, "b": 82.5 },
        { "side": "top", "a": 92.5, "b": 117.5 },
@@ -178,10 +178,10 @@
       "seatRows": [
         {"block":"presidium","font":"main","chair":{"w":7,"h":11},"zone":{"kind":"below","gap":1},
         "cols":[269.4],"rows":{"y0":62,"step":25,"count":4},"idFrom":1},
-        {"block":"top-audience","font":"side","chair":{"w":6,"h":7},"zone":{"kind":"below","gap":1},
-        "cols":[24,54,84,114,144,174,204],"rows":{"y0":15,"step":15,"count":6},"idFrom":5},
-        {"block":"bottom-audience","font":"side","chair":{"w":6,"h":7},"zone":{"kind":"below","gap":1},
-        "cols":[24,54,84,114,144,174,204],"rows":{"y0":113,"step":15,"count":6},"idFrom":47}
+        {"block":"top-audience","font":"side","chair":{"w":6,"h":6},"zone":{"kind":"below","gap":1},
+        "cols":[24,54,84,114,144,174,204],"rows":{"y0":14,"step":13,"count":7},"idFrom":5},
+        {"block":"bottom-audience","font":"side","chair":{"w":6,"h":6},"zone":{"kind":"below","gap":1},
+        "cols":[24,54,84,114,144,174,204],"rows":{"y0":113,"step":13,"count":7},"idFrom":54}
        ]      
      },
      { "id": "big1", "name": "1. Общее собрание", "from": "big_base",
